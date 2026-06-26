@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indonesia Trivia</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="lang-toggle">
+      <button id="lang-ja" class="lang-btn active" onclick="setLanguage('ja')">
+        日本語
+      </button>
+      <button id="lang-en" class="lang-btn" onclick="setLanguage('en')">
+        EN
+      </button>
+    </div>
+
+    <div id="start-screen" class="container centered-screen animate-entrance">
+      <h1 class="title" id="start-title">インドネシアクイズ</h1>
+      <p class="subtitle" id="start-subtitle">
+        インドネシアに関する全5問の短いクイズです
+      </p>
+      <button class="btn start-btn" id="start-btn" onclick="startQuiz()">
+        クイズスタート
+      </button>
+    </div>
+
+    <div id="quiz-screen" class="hidden wrapper">
+      <div id="questions-container"></div>
+      <button
+        id="finish-btn"
+        class="btn next-btn hidden"
+        onclick="showEndScreen()"
+      >
+        クイズを終了
+      </button>
+    </div>
+
+    <div id="end-screen" class="container centered-screen hidden">
+      <h1 class="title" id="reward-title">クイズ終了</h1>
+
+      <div class="score-bar-container" id="score-bar-container">
+        <div id="score-bar-fill"></div>
+        <div id="final-score-text">0 / 5</div>
+      </div>
+
+      <p class="reward-desc" id="reward-desc"></p>
+      <button class="btn start-btn" id="restart-btn" onclick="restartQuiz()">
+        メニューに戻る
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

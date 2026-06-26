@@ -1,0 +1,334 @@
+:root {
+  --bg-color: #f4f6f8;
+  --card-bg: #ffffff;
+
+  /* Indonesia Flag Red & White Theme */
+  --primary-red: #e60000;
+  --primary-red-hover: #cc0000;
+  --btn-bg: #ffffff;
+  --btn-border: #e0e0e0;
+  --btn-bg-hover: #fff0f0;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #5f6368;
+  --text-tertiary: #9aa0a6;
+
+  --success: #34a853;
+  --danger: #e60000;
+
+  --base-font-size: 16px;
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --transition-spring: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 80px 20px 40px 20px;
+  box-sizing: border-box;
+  font-size: var(--base-font-size);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.container,
+.question-card {
+  background: var(--card-bg);
+  padding: 32px 24px;
+  border-radius: var(--radius-card);
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  box-sizing: border-box;
+  margin: 0 auto 24px auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.centered-screen {
+  margin-top: 10vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1.title {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+p.subtitle {
+  font-size: 1.1em;
+  margin-bottom: 32px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.lang-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--btn-border);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.lang-btn.active {
+  background: var(--primary-red);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(230, 0, 0, 0.3);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 12px 0;
+  font-size: 1.1em;
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-btn);
+  background: var(--btn-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.btn:not(:disabled):hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--primary-red);
+  color: var(--primary-red);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.btn.correct {
+  background: var(--success) !important;
+  border-color: var(--success) !important;
+  color: #ffffff !important;
+}
+
+.btn.wrong {
+  background: var(--danger) !important;
+  border-color: var(--danger) !important;
+  color: #ffffff !important;
+}
+
+.btn .en-text {
+  display: block;
+  font-size: calc(100% - 2pt);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.btn:hover .en-text {
+  color: var(--primary-red);
+}
+
+.btn.correct .en-text,
+.btn.wrong .en-text {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.start-btn {
+  background: var(--primary-red);
+  border-color: var(--primary-red);
+  color: #ffffff;
+}
+
+.start-btn:not(:disabled):hover {
+  background: var(--primary-red-hover);
+  border-color: var(--primary-red-hover);
+  color: #ffffff;
+}
+
+.start-btn .en-text {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.next-btn {
+  background: var(--primary-red);
+  border-color: var(--primary-red);
+  color: #ffffff;
+  margin-top: 10px;
+  margin-bottom: 60px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.next-btn:not(:disabled):hover {
+  background: var(--primary-red-hover);
+  border-color: var(--primary-red-hover);
+  color: #ffffff;
+}
+
+.feedback {
+  font-size: 1.05em;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.5;
+  text-align: left;
+  background: #f8f9fa;
+  border: 1px solid var(--btn-border);
+  padding: 0 20px;
+  border-radius: 12px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height var(--transition-spring),
+    opacity var(--transition-spring),
+    padding var(--transition-spring),
+    margin var(--transition-spring);
+}
+
+.feedback.show {
+  max-height: 200px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  opacity: 1;
+}
+
+.score-bar-container {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  background: var(--danger);
+  border-radius: 27px;
+  overflow: hidden;
+  margin: 20px 0 40px 0;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#score-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--success);
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#final-score-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.reward-desc {
+  font-size: 1.1em;
+  margin-bottom: 40px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.en-text {
+  display: block;
+  font-size: calc(100% - 2pt);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-entrance {
+  animation: slideUpFade 0.6s var(--transition-spring) forwards;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.anim-pop {
+  animation: pop 0.3s ease-in-out;
+}
